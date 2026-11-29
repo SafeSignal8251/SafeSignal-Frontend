@@ -137,3 +137,29 @@ h3:first-child {
     grid-template-columns: 1fr;
   }
 }
+
+/* Sugerencia con IA */
+.ia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 16px;
+}
+.ia .gris {
+  color: var(--ss-gris);
+}
+.sugerencia {
+  width: 100%;
+  box-sizing: border-box;
+  background: #eaf2fb;
+  border: 1px solid #c9d9ea;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--ss-azul-oscuro);
+}
+.sugerencia p {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: var(--ss-texto);
+}

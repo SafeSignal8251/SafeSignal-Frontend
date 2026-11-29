@@ -79,6 +79,26 @@
         }
       </div>
 
+      @if (!edicion) {
+        <div class="ia">
+          <button type="button" mat-stroked-button class="btn-secundario" (click)="sugerirConIa()" [disabled]="sugiriendo || caracteres < 15">
+            <mat-icon>auto_awesome</mat-icon> {{ sugiriendo ? 'Analizando...' : 'Sugerir con IA' }}
+          </button>
+          <small class="gris">Analiza tu descripción y sugiere el tipo de incidente y el nivel de riesgo. Solo se envía el texto, sin datos personales.</small>
+          @if (errorIa) {
+            <span class="error-texto">{{ errorIa }}</span>
+          }
+          @if (sugerencia) {
+            <div class="sugerencia">
+              <strong>Sugerencia ({{ sugerencia.fuente === 'GEMINI' ? 'IA Gemini' : 'reglas propias' }}):</strong>
+              {{ sugerencia.tipo_incidente }} · riesgo {{ sugerencia.nivel_riesgo }}
+              <p>{{ sugerencia.motivo }}</p>
+              <button type="button" mat-raised-button class="btn-primario" (click)="aplicarSugerencia()">Aplicar sugerencia</button>
+            </div>
+          }
+        </div>
+      }
+
       <div class="pie">
         <a routerLink="/reportes" class="cancelar">{{ edicion ? 'Cancelar edición' : 'Cancelar' }}</a>
         <button type="submit" mat-raised-button class="btn-primario" [disabled]="cargando || bloqueado">

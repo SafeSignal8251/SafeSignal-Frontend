@@ -5,6 +5,8 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { AuthService } from '../../../services/auth-service';
 import { IncidenteService } from '../../../services/incidente-service';
+import { IaService } from '../../../services/ia-service';
+import { SugerenciaIa } from '../../../model/sugerencia-ia';
 import { ZonaRiesgoService } from '../../../services/zona-riesgo-service';
 import { Incidente } from '../../../model/incidente';
 import { ZonaRiesgo } from '../../../model/zona-riesgo';
@@ -29,6 +31,13 @@ export class ReporteNuevoEditComponent {
   cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
   geo: GeocodificacionService = inject(GeocodificacionService);
   buscador: BuscadorDirecciones = new BuscadorDirecciones(this.geo, () => this.cdr.markForCheck());
+
+  ia: IaService = inject(IaService);
+
+  // IA: sugerencia del tipo y el nivel de riesgo a partir de la descripción
+  sugerencia: SugerenciaIa | null = null;
+  sugiriendo: boolean = false;
+  errorIa: string = '';
 
   incidenteForm: FormGroup;
   edicion: boolean = false;
@@ -111,6 +120,38 @@ export class ReporteNuevoEditComponent {
 
   get caracteres(): number {
     return (this.incidenteForm.get('descripcion')?.value ?? '').length;
+  }
+
+  // Pide al backend (Gemini, o su respaldo por reglas) que sugiera el tipo y el nivel de riesgo
+  sugerirConIa() {
+    const texto = String(this.incidenteForm.get('descripcion')?.value ?? '').trim();
+    if (texto.length < 15) {
+      this.errorIa = 'Describe con más detalle lo ocurrido para poder sugerir (mínimo 15 caracteres).';
+      return;
+    }
+    this.sugiriendo = true;
+    this.errorIa = '';
+    this.sugerencia = null;
+    this.ia.clasificarReporte(texto).subscribe({
+      next: (s) => {
+        this.sugerencia = s;
+        this.sugiriendo = false;
+        this.cdr.markForCheck();
+      },
+      error: (e) => {
+        this.errorIa = mensajeError(e);
+        this.sugiriendo = false;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  aplicarSugerencia() {
+    if (!this.sugerencia) {
+      return;
+    }
+    this.incidenteForm.patchValue({ tipo_incidente: this.sugerencia.tipo_incidente, nivel_riesgo: this.sugerencia.nivel_riesgo });
+    this.cdr.markForCheck();
   }
 
   elegir(campo: string, valor: string) {
