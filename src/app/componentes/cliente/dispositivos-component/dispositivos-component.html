@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Mis dispositivos</h1>
@@ -7,8 +7,8 @@
     <button mat-stroked-button class="btn-secundario" (click)="sincronizarTodos()">Sincronizar todos</button>
   </div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="rejilla">
     @for (d of dispositivos; track d.id_dispositivo) {
@@ -17,7 +17,7 @@
           <span class="icono"><mat-icon>{{ icono(d) }}</mat-icon></span>
           <span class="badge" [class]="'badge ' + estado(d).clase">{{ estado(d).texto }}</span>
         </div>
-        <h3>{{ d.nombre }}</h3>
+        <h3 aria-level="2">{{ d.nombre }}</h3>
         <p class="sub">{{ d.tipo_dispositivo }} · S/N: {{ d.codigo_dispositivo }}</p>
         <div class="bateria-cab"><span>Batería</span><strong [style.color]="colorBateria(d)">{{ d.estado === 'HABILITADO' ? d.nivel_bateria + '%' : '—' }}</strong></div>
         <div class="barra"><div class="relleno" [style.width.%]="d.estado === 'HABILITADO' ? d.nivel_bateria : 0" [style.background]="colorBateria(d)"></div></div>

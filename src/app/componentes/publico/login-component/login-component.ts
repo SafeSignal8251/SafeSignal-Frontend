@@ -8,6 +8,7 @@ import { MatIcon } from '@angular/material/icon';
 import { AuthService } from '../../../services/auth-service';
 import { mensajeError } from '../../../core/mensajes';
 import { PublicoHeaderComponent } from '../../compartido/publico-header-component/publico-header-component';
+import { I18nService } from '../../../services/i18n-service';
 
 @Component({
   imports: [
@@ -28,6 +29,8 @@ import { PublicoHeaderComponent } from '../../compartido/publico-header-componen
   templateUrl: './login-component.html',
 })
 export class LoginComponent {
+  i18n: I18nService = inject(I18nService);
+
   fb: FormBuilder = inject(FormBuilder);
   auth: AuthService = inject(AuthService);
   router: Router = inject(Router);

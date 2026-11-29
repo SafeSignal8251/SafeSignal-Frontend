@@ -1,13 +1,13 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="barra">
     <a routerLink="/reportes" class="volver"><mat-icon>chevron_left</mat-icon> Volver a reportes</a>
   </div>
 
   @if (mensaje) {
-    <div class="alerta-ok">{{ mensaje }}</div>
+    <div class="alerta-ok" role="status">{{ mensaje }}</div>
   }
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
 
   @if (incidente) {
@@ -46,7 +46,7 @@
         </div>
 
         <div class="tarjeta-ss">
-          <h3>Feed de Testigos &amp; Actualizaciones <span class="badge badge-azul">{{ comentarios.length }} aportes</span></h3>
+          <h3 aria-level="2">Feed de Testigos &amp; Actualizaciones <span class="badge badge-azul">{{ comentarios.length }} aportes</span></h3>
           <textarea [(ngModel)]="nuevoComentario" rows="2" placeholder="Añadir testimonio o información adicional sobre este hecho..." class="area"></textarea>
           <div class="acciones fin"><button mat-raised-button class="btn-primario" (click)="comentar()">Comentar</button></div>
           @for (c of comentarios; track c.id_comentario) {
@@ -62,7 +62,7 @@
 
       <div class="pila">
         <div class="tarjeta-ss">
-          <h3>GEORREFERENCIACIÓN &amp; RADAR @if (zona) { <span class="badge badge-rojo">Zona: {{ zona.radio_metros }} m</span> }</h3>
+          <h3 aria-level="2">GEORREFERENCIACIÓN &amp; RADAR @if (zona) { <span class="badge badge-rojo">Zona: {{ zona.radio_metros }} m</span> }</h3>
           @if (incidente.latitud != null) {
             <app-mapa-component
               [centro]="[incidente.latitud, incidente.longitud]"
@@ -75,7 +75,7 @@
         </div>
         @if (zona) {
           <div class="tarjeta-ss">
-            <h3>DIAGNÓSTICO DEL SECTOR</h3>
+            <h3 aria-level="2">DIAGNÓSTICO DEL SECTOR</h3>
             <div class="diagnostico" [style.border-color]="colorRiesgo(zona.nivel_riesgo)">
               <small>Nivel de peligrosidad ({{ zona.nombre }})</small>
               <strong [style.color]="colorRiesgo(zona.nivel_riesgo)">{{ zona.puntaje_riesgo }} <small>/10</small></strong>
@@ -84,7 +84,7 @@
           </div>
         }
         <div class="tarjeta-ss recomendacion">
-          <h3>RECOMENDACIÓN PREVENTIVA ACTIVA</h3>
+          <h3 aria-level="2">RECOMENDACIÓN PREVENTIVA ACTIVA</h3>
           <p>Evita cruzar a pie por este punto. Revisa el mapa de riesgo para elegir un corredor seguro con patrullaje y cámaras.</p>
           <a mat-raised-button routerLink="/mapa-riesgo" class="btn-primario">Trazar ruta alternativa segura</a>
         </div>

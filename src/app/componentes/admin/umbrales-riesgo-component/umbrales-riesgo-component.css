@@ -35,8 +35,8 @@
 .nivel.alto strong { color: #c0392b; }
 .nivel.medio { border-left-color: #e6a817; }
 .nivel.medio strong { color: #d97706; }
-.nivel.bajo { border-left-color: #1e9a5e; }
-.nivel.bajo strong { color: #1e9a5e; }
+.nivel.bajo { border-left-color: #177a4b; }
+.nivel.bajo strong { color: #177a4b; }
 .caja {
   background: var(--ss-fondo);
   border-radius: 12px;
@@ -92,7 +92,7 @@
   margin-top: 14px;
 }
 .rojo { color: #c0392b; }
-.verde { color: #1e9a5e; }
+.verde { color: #177a4b; }
 .barra {
   height: 7px;
   background: #eef1f5;
@@ -102,7 +102,7 @@
 }
 .relleno { height: 100%; }
 .rojo-f { background: #c0392b; }
-.verde-f { background: #1e9a5e; }
+.verde-f { background: #177a4b; }
 @media (max-width: 900px) {
   .niveles, .dos { grid-template-columns: 1fr; }
 }

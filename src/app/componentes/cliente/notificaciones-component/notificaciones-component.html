@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="cabecera tarjeta-ss">
     <span class="campana"><mat-icon>notifications</mat-icon></span>
     <div>
@@ -11,11 +11,11 @@
   </div>
 
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
 
   @for (n of notificaciones; track n.id_notificacion) {
-    <article class="notificacion" [class.leida]="n.estado === 'LEIDA'" (click)="marcarLeida(n)">
+    <article class="notificacion" [class.leida]="n.estado === 'LEIDA'" (click)="marcarLeida(n)" tabindex="0" (keydown.enter)="marcarLeida(n)">
       <span class="icono" [class]="'icono ' + clase(n)"><mat-icon>{{ icono(n) }}</mat-icon></span>
       <div class="cuerpo">
         <div class="linea">

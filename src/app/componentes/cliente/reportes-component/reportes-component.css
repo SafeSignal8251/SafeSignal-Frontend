@@ -110,7 +110,7 @@
   flex-wrap: wrap;
 }
 .btn-verde {
-  --mat-button-protected-container-color: #1e9a5e;
+  --mat-button-protected-container-color: #177a4b;
   --mat-button-protected-label-text-color: #ffffff;
   --mat-button-protected-container-shape: 8px;
   height: 44px;

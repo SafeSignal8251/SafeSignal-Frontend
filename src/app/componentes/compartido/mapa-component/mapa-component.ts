@@ -32,7 +32,7 @@ export interface CirculoMapa {
 // NO VISTO EN CLASE: @Output, EventEmitter, ngOnChanges y ngOnDestroy.
 @Component({
   selector: 'app-mapa-component',
-  template: `<div #contenedor class="mapa" [style.height]="altura"></div>`,
+  template: `<div #contenedor class="mapa" role="region" aria-label="Mapa interactivo de OpenStreetMap" [style.height]="altura"></div>`,
   styleUrl: './mapa-component.css',
 })
 export class MapaComponent implements AfterViewInit, OnChanges, OnDestroy {

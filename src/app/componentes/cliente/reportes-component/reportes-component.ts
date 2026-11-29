@@ -14,6 +14,7 @@ import { SuscripcionZona } from '../../../model/suscripcion-zona';
 import { mensajeError } from '../../../core/mensajes';
 import { claseEstadoReporte, colorRiesgo, hace, textoEstadoReporte } from '../../../core/utilidades';
 import { MapaComponent } from '../../compartido/mapa-component/mapa-component';
+import { I18nService } from '../../../services/i18n-service';
 
 @Component({
   imports: [RouterLink, FormsModule, MatButton, MapaComponent],
@@ -22,6 +23,8 @@ import { MapaComponent } from '../../compartido/mapa-component/mapa-component';
   templateUrl: './reportes-component.html',
 })
 export class ReportesComponent {
+  i18n: I18nService = inject(I18nService);
+
   auth: AuthService = inject(AuthService);
   incidenteService: IncidenteService = inject(IncidenteService);
   comentarioService: ComentarioService = inject(ComentarioService);

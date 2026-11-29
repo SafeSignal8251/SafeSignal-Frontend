@@ -1,42 +1,42 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
-      <h1>Reportes Comunitarios</h1>
-      <p>Red colaborativa de alertas ciudadanas verificadas en tiempo real para Lima Metropolitana.</p>
+      <h1>{{ i18n.t('rep.titulo') }}</h1>
+      <p>{{ i18n.t('rep.subtitulo') }}</p>
     </div>
   </div>
 
   <div class="acciones pestanas">
-    <button class="chip" [class.activo]="pestana === 'todos'" (click)="cambiarPestana('todos')">Todos los reportes ({{ todos.length }})</button>
-    <button class="chip" [class.activo]="pestana === 'mios'" (click)="cambiarPestana('mios')">Mis reportes ({{ mios.length }})</button>
-    <a mat-raised-button routerLink="/reportes/nuevo" class="btn-primario">+ Crear Nuevo Reporte</a>
-    <a mat-stroked-button routerLink="/reportes/post-emergencia" class="btn-secundario">Reporte post-emergencia</a>
+    <button class="chip" [class.activo]="pestana === 'todos'" (click)="cambiarPestana('todos')">{{ i18n.t('rep.todos') }} ({{ todos.length }})</button>
+    <button class="chip" [class.activo]="pestana === 'mios'" (click)="cambiarPestana('mios')">{{ i18n.t('rep.mios') }} ({{ mios.length }})</button>
+    <a mat-raised-button routerLink="/reportes/nuevo" class="btn-primario">{{ i18n.t('rep.crear') }}</a>
+    <a mat-stroked-button routerLink="/reportes/post-emergencia" class="btn-secundario">{{ i18n.t('rep.postEmergencia') }}</a>
   </div>
 
   @if (mensaje) {
-    <div class="alerta-ok">{{ mensaje }}</div>
+    <div class="alerta-ok" role="status">{{ mensaje }}</div>
   }
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
 
   <div class="filtros tarjeta-ss">
-    <input [(ngModel)]="texto" placeholder="Buscar por calle, distrito o descripción..." class="buscar" />
-    <select [(ngModel)]="tipo">
+    <input [(ngModel)]="texto" [placeholder]="i18n.t('rep.buscar')" [attr.aria-label]="i18n.t('rep.buscar')" class="buscar" />
+    <select [(ngModel)]="tipo" aria-label="Tipo">
       <option value="">Tipo: Todos</option>
       @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
     </select>
-    <select [(ngModel)]="nivel">
+    <select [(ngModel)]="nivel" aria-label="Nivel de riesgo">
       <option value="">Nivel de riesgo: Todos</option>
       <option value="ALTO">Alto</option>
       <option value="MEDIO">Medio</option>
       <option value="BAJO">Bajo</option>
     </select>
-    <select [(ngModel)]="distrito">
+    <select [(ngModel)]="distrito" aria-label="Distrito">
       <option value="">Distrito: Todos</option>
       @for (d of distritos; track d) { <option [value]="d">{{ d }}</option> }
     </select>
-    <select [(ngModel)]="periodo">
+    <select [(ngModel)]="periodo" aria-label="Período">
       <option value="">Período: Todo</option>
       <option value="1">Últimas 24 horas</option>
       <option value="7">Últimos 7 días</option>
@@ -47,15 +47,15 @@
 
   <div class="grid-2b">
     <div class="pila">
-      <h3 class="tit">{{ pestana === 'mios' ? 'Mis reportes' : 'Todos los reportes' }} ({{ lista.length }})</h3>
+      <h3 aria-level="2" class="tit">{{ pestana === 'mios' ? 'Mis reportes' : 'Todos los reportes' }} ({{ lista.length }})</h3>
       @for (i of lista; track i.id_incidente) {
-        <article class="reporte" [class.activo]="seleccionado?.id_incidente === i.id_incidente" (click)="seleccionar(i)">
+        <article class="reporte" [class.activo]="seleccionado?.id_incidente === i.id_incidente" (click)="seleccionar(i)" tabindex="0" (keydown.enter)="seleccionar(i)">
           <div class="etiquetas">
             <span class="badge" [class]="'badge ' + clase(i.nivel_riesgo)">{{ i.nivel_riesgo || 'SIN NIVEL' }}</span>
             <span class="badge" [class]="'badge ' + claseEstadoReporte(i.estado)">{{ textoEstadoReporte(i.estado) }}</span>
             <small>#REP-{{ i.id_incidente }}</small>
           </div>
-          <h3>{{ i.tipo_incidente }}</h3>
+          <h3 aria-level="2">{{ i.tipo_incidente }}</h3>
           <small class="gris">{{ i.direccion || i.distrito }} · {{ hace(i.fecha_hora) }}</small>
           <p class="descripcion">{{ i.descripcion }}</p>
           <div class="pie">
@@ -73,7 +73,7 @@
 
       <div class="tarjeta-ss">
         <div class="cab">
-          <h3>MIS ZONAS SUSCRITAS</h3>
+          <h3 aria-level="2">MIS ZONAS SUSCRITAS</h3>
           <a routerLink="/zonas/suscribir" class="boton-enlace">Suscribirme a una zona</a>
         </div>
         <p class="sub">Alertas automáticas en tiempo real enviadas a tu móvil y correo.</p>
@@ -103,7 +103,7 @@
           ></app-mapa-component>
         }
         <span class="badge" [class]="'badge ' + clase(seleccionado.nivel_riesgo)">{{ seleccionado.nivel_riesgo }}</span>
-        <h3 class="titulo-detalle">{{ seleccionado.tipo_incidente }}</h3>
+        <h3 aria-level="2" class="titulo-detalle">{{ seleccionado.tipo_incidente }}</h3>
         <small class="gris">{{ seleccionado.direccion }} · {{ seleccionado.distrito }}</small>
         <p class="etiqueta">DESCRIPCIÓN DEL SUCESO</p>
         <p class="texto-detalle">{{ seleccionado.descripcion }}</p>

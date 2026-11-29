@@ -1,0 +1,22 @@
+.idioma {
+  display: inline-flex;
+  border: 1px solid #c9d3df;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.idioma button {
+  border: none;
+  background: transparent;
+  color: #1a3a5c;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+  min-width: 40px;
+}
+.idioma button.activo {
+  background: #1a3a5c;
+  color: #ffffff;
+}

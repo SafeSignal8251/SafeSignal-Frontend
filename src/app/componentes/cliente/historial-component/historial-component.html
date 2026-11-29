@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Historial de Alertas</h1>
@@ -10,7 +10,7 @@
   </div>
 
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
 
   <div class="kpis">
@@ -23,13 +23,13 @@
 
   <div class="filtros tarjeta-ss">
     <input [(ngModel)]="texto" (ngModelChange)="filtrar()" placeholder="Buscar por ubicación, tipo de alerta o ID (ej. ALT-9042)..." class="buscar" />
-    <select [(ngModel)]="estado" (ngModelChange)="filtrar()">
+    <select [(ngModel)]="estado" (ngModelChange)="filtrar()" aria-label="Estado">
       <option value="">Estado: Todos</option>
       <option value="ACTIVA">Activa</option>
       <option value="DESPACHADA">Despachada</option>
       <option value="CANCELADA">Cancelada</option>
     </select>
-    <select [(ngModel)]="periodo" (ngModelChange)="filtrar()">
+    <select [(ngModel)]="periodo" (ngModelChange)="filtrar()" aria-label="Período">
       <option value="">Período: Todo</option>
       <option value="7">Últimos 7 días</option>
       <option value="30">Últimos 30 días</option>
@@ -74,7 +74,7 @@
           </td>
         </ng-container>
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="fila" [class.seleccionada]="seleccionada?.id_alerta === row.id_alerta" (click)="seleccionar(row)"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="fila" [class.seleccionada]="seleccionada?.id_alerta === row.id_alerta" (click)="seleccionar(row)" tabindex="0" (keydown.enter)="seleccionar(row)"></tr>
       </table>
       @if (dataSource.filteredData.length === 0) {
         <p class="vacio">No hay alertas para mostrar.</p>
@@ -85,7 +85,7 @@
     <div class="tarjeta-ss panel">
       @if (seleccionada) {
         <p class="rojo-txt">EVENTO INSPECCIONADO</p>
-        <h3>{{ textoTipo(seleccionada.tipo_alerta) }} (#ALT-{{ seleccionada.id_alerta }})</h3>
+        <h3 aria-level="2">{{ textoTipo(seleccionada.tipo_alerta) }} (#ALT-{{ seleccionada.id_alerta }})</h3>
         @if (marcadores.length > 0) {
           <app-mapa-component [centro]="[marcadores[0].lat, marcadores[0].lng]" [marcadores]="marcadores" [zoom]="15" altura="200px"></app-mapa-component>
         }
@@ -98,7 +98,7 @@
           <p class="sub">Sin notificaciones registradas para este evento.</p>
         }
       } @else {
-        <h3 class="centro">Selecciona una alerta para inspeccionar</h3>
+        <h3 aria-level="2" class="centro">Selecciona una alerta para inspeccionar</h3>
         <p class="sub centro">Haz clic en cualquiera de los registros del listado para auditar la ruta geolocalizada en el mapa, coordenadas exactas y el acuse de recibo de tus contactos de emergencia.</p>
         <p class="etiqueta">CAPACIDADES DEL MÓDULO DE AUDITORÍA:</p>
         <ul class="capacidades">

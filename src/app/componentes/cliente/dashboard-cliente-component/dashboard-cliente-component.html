@@ -1,27 +1,27 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Dashboard</h1>
-      <p>Estás activo en la seguridad de tu zona</p>
+      <p>{{ i18n.t('dash.subtitulo') }}</p>
     </div>
     <div class="acciones">
-      <a routerLink="/notificaciones" class="campana" aria-label="Notificaciones">
+      <a routerLink="/notificaciones" class="campana" [attr.aria-label]="i18n.t('dash.notificaciones')">
         <mat-icon>notifications</mat-icon>
         @if (noLeidas > 0) {
           <span class="contador">{{ noLeidas }}</span>
         }
       </a>
       <button mat-raised-button class="btn-peligro" (click)="alternarMonitoreo()">
-        {{ seguimientoActivo ? 'Finalizar Monitoreo' : 'Activar Monitoreo' }}
+        {{ seguimientoActivo ? i18n.t('dash.finalizarMonitoreo') : i18n.t('dash.activarMonitoreo') }}
       </button>
     </div>
   </div>
 
   @if (mensaje) {
-    <div class="alerta-ok">{{ mensaje }}</div>
+    <div class="alerta-ok" role="status">{{ mensaje }}</div>
   }
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
 
   @if (alertaActiva && alertaActiva.tipo_alerta === 'ANOMALIA') {
@@ -87,7 +87,7 @@
 
     <div class="pila">
       <div class="tarjeta-ss">
-        <h3>{{ zonasAltas > 0 ? 'Zonas de riesgo activas' : 'Zona Segura' }}</h3>
+        <h3 aria-level="2">{{ zonasAltas > 0 ? 'Zonas de riesgo activas' : 'Zona Segura' }}</h3>
         <p class="sub">
           {{ zonasAltas > 0
             ? 'Hay ' + zonasAltas + ' zonas de riesgo alto en Lima. Revisa el mapa de riesgo antes de desplazarte.'
@@ -99,7 +99,7 @@
         </span>
       </div>
       <div class="tarjeta-ss">
-        <h3>Alertas Prioritarias</h3>
+        <h3 aria-level="2">Alertas Prioritarias</h3>
         @for (i of prioritarias; track i.id_incidente) {
           <a class="prioritaria" [routerLink]="['/reportes', i.id_incidente]" style="text-decoration:none;color:inherit">
             <i class="p" [class.rojo]="i.nivel_riesgo === 'ALTO'" [class.amarillo]="i.nivel_riesgo !== 'ALTO'"></i>

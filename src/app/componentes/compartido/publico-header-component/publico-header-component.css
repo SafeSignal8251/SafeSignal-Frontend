@@ -35,3 +35,9 @@
   width: 18px;
   height: 18px;
 }
+
+.derecha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

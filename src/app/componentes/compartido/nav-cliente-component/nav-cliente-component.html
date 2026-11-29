@@ -8,28 +8,29 @@
         <small>Lima, PE</small>
       </div>
     </div>
-    <nav class="menu">
+    <nav class="menu" [attr.aria-label]="i18n.t('nav.menuPrincipal')">
       @for (item of items; track item.ruta) {
-        <a [routerLink]="item.ruta" routerLinkActive="activo" class="item">
+        <a [routerLink]="item.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page" class="item">
           <mat-icon>{{ item.icono }}</mat-icon>
-          <span>{{ item.texto }}</span>
+          <span>{{ i18n.t(item.clave) }}</span>
         </a>
       }
     </nav>
   </div>
 
   <div class="pie">
-    <a routerLink="/perfil" routerLinkActive="activo" class="item">
+    <app-selector-idioma-component />
+    <a routerLink="/perfil" routerLinkActive="activo" ariaCurrentWhenActive="page" class="item">
       <mat-icon>person</mat-icon>
-      <span>Mi Perfil</span>
+      <span>{{ i18n.t('nav.perfil') }}</span>
     </a>
     <button type="button" class="item salir" (click)="cerrarSesion()">
       <mat-icon>logout</mat-icon>
-      <span>Cerrar sesión</span>
+      <span>{{ i18n.t('nav.salir') }}</span>
     </button>
     <button mat-raised-button class="btn-peligro emergencia" (click)="emergencia()">
       <mat-icon>crisis_alert</mat-icon>
-      Reportar Emergencia
+      {{ i18n.t('nav.emergencia') }}
     </button>
   </div>
 </div>

@@ -1,10 +1,10 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div><h1>Gestión de Contactos de Confianza</h1></div>
   </div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="banner">
     <mat-icon>info</mat-icon>
@@ -41,7 +41,7 @@
     </div>
 
     <div class="tarjeta-ss">
-      <h3><mat-icon class="chico">sms</mat-icon> Mensaje de Alerta SOS <span class="badge badge-gris">Vista previa</span></h3>
+      <h3 aria-level="2"><mat-icon class="chico">sms</mat-icon> Mensaje de Alerta SOS <span class="badge badge-gris">Vista previa</span></h3>
       <div class="sms">
         <b>[ALERTA SAFESIGNAL]</b>
         <p>{{ mensajeSos || 'Tu mensaje de auxilio aún no está configurado. Puedes definirlo en Configuración.' }}</p>

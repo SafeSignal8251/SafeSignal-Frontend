@@ -2,34 +2,34 @@
 <mat-dialog-content>
   <p class="sub">Completa los datos para enlazar este contacto a tus alertas SOS.</p>
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
   <form [formGroup]="contactoForm" (ngSubmit)="guardar()">
     <div class="fila">
       <div class="campo">
-        <label>Nombres *</label>
-        <input formControlName="nombres" placeholder="Ej. Roberto" />
+        <label for="campo-agregar-contacto-dialog-1">Nombres *</label>
+        <input id="campo-agregar-contacto-dialog-1" formControlName="nombres" placeholder="Ej. Roberto" />
         @if (contactoForm.get('nombres')?.touched && contactoForm.get('nombres')?.invalid) { <span class="error-texto">El nombre es obligatorio</span> }
       </div>
       <div class="campo">
-        <label>Apellidos</label>
-        <input formControlName="apellidos" placeholder="Ej. Sánchez Díaz" />
+        <label for="campo-agregar-contacto-dialog-2">Apellidos</label>
+        <input id="campo-agregar-contacto-dialog-2" formControlName="apellidos" placeholder="Ej. Sánchez Díaz" />
       </div>
     </div>
     <div class="fila">
       <div class="campo">
-        <label>Número de teléfono *</label>
-        <input formControlName="telefono" placeholder="Ej. 987 654 321" />
+        <label for="campo-agregar-contacto-dialog-3">Número de teléfono *</label>
+        <input id="campo-agregar-contacto-dialog-3" formControlName="telefono" placeholder="Ej. 987 654 321" />
         @if (contactoForm.get('telefono')?.touched && contactoForm.get('telefono')?.invalid) { <span class="error-texto">Ingresa un teléfono válido</span> }
       </div>
       <div class="campo">
-        <label>Parentesco o relación</label>
-        <input formControlName="parentesco" placeholder="Ej. Familiar directo (Padre, Madre, Hijo/a)" />
+        <label for="campo-agregar-contacto-dialog-4">Parentesco o relación</label>
+        <input id="campo-agregar-contacto-dialog-4" formControlName="parentesco" placeholder="Ej. Familiar directo (Padre, Madre, Hijo/a)" />
       </div>
     </div>
     <div class="campo">
-      <label>Prioridad de notificación (1 = primero en ser avisado)</label>
-      <select formControlName="prioridad">
+      <label for="campo-agregar-contacto-dialog-5">Prioridad de notificación (1 = primero en ser avisado)</label>
+      <select id="campo-agregar-contacto-dialog-5" formControlName="prioridad">
         @for (p of [1, 2, 3, 4, 5]; track p) { <option [value]="p">Prioridad {{ p }}</option> }
       </select>
     </div>

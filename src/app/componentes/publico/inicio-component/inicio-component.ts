@@ -1,15 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { I18nService } from '../../../services/i18n-service';
+import { SelectorIdiomaComponent } from '../../compartido/selector-idioma-component/selector-idioma-component';
 
 @Component({
-  imports: [RouterLink, MatButton, MatIcon],
+  imports: [SelectorIdiomaComponent, RouterLink, MatButton, MatIcon],
   selector: 'app-inicio-component',
   styleUrl: './inicio-component.css',
   templateUrl: './inicio-component.html',
 })
 export class InicioComponent {
+  i18n: I18nService = inject(I18nService);
+
   funciones = [
     { icono: 'crisis_alert', color: 'rojo', titulo: 'Alertas SOS', texto: 'Activa una alerta de emergencia con un toque. Notifica a tus contactos y autoridades al instante.' },
     { icono: 'location_on', color: 'azul', titulo: 'Mapa en tiempo real', texto: 'Visualiza incidentes activos en tu zona y evita rutas peligrosas con alertas geolocalizadas.' },

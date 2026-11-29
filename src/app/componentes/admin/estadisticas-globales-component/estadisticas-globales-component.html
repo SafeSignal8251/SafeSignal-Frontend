@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <h1>Crear Nueva Métrica y Reporte Estadístico</h1>
     <div class="acciones">
@@ -7,7 +7,7 @@
     </div>
   </div>
 
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   @if (publicada) {
     <div class="publicada">
@@ -24,14 +24,14 @@
   <form [formGroup]="metricaForm" class="grid-2">
     <div class="pila">
       <div class="tarjeta-ss">
-        <h3><span class="num">1</span> Información General</h3>
+        <h3 aria-level="2"><span class="num">1</span> Información General</h3>
         <div class="fila">
-          <div class="campo"><label>Título oficial del informe estadístico</label><input formControlName="titulo" placeholder="Consolidado de Incidencias Nocturnas y Despliegue Serenazgo" />
+          <div class="campo"><label for="campo-estadisticas-globales-1">Título oficial del informe estadístico</label><input id="campo-estadisticas-globales-1" formControlName="titulo" placeholder="Consolidado de Incidencias Nocturnas y Despliegue Serenazgo" />
             @if (metricaForm.get('titulo')?.touched && metricaForm.get('titulo')?.invalid) { <span class="error-texto">El título es obligatorio</span> }
           </div>
-          <div class="campo"><label>Código autogenerado</label><input [value]="codigo" readonly /></div>
+          <div class="campo"><label for="campo-estadisticas-globales-2">Código autogenerado</label><input id="campo-estadisticas-globales-2" [value]="codigo" readonly /></div>
         </div>
-        <div class="campo"><label>Descripción u objetivo de auditoría</label><textarea formControlName="descripcion" rows="3" placeholder="Análisis cuantitativo de incidentes durante la franja crítica de Lima Metropolitana."></textarea>
+        <div class="campo"><label for="campo-estadisticas-globales-3">Descripción u objetivo de auditoría</label><textarea id="campo-estadisticas-globales-3" formControlName="descripcion" rows="3" placeholder="Análisis cuantitativo de incidentes durante la franja crítica de Lima Metropolitana."></textarea>
           @if (metricaForm.get('descripcion')?.touched && metricaForm.get('descripcion')?.invalid) { <span class="error-texto">La descripción es obligatoria</span> }
         </div>
         <p class="etq">CATEGORÍA TEMÁTICA PRINCIPAL</p>
@@ -43,7 +43,7 @@
       </div>
 
       <div class="tarjeta-ss">
-        <h3><span class="num">2</span> Territorial y Cuadrantes</h3>
+        <h3 aria-level="2"><span class="num">2</span> Territorial y Cuadrantes</h3>
         <p class="etq">DISTRITOS DE LIMA METROPOLITANA INCLUIDOS</p>
         <div class="acciones">
           @for (d of distritos; track d) {
@@ -52,21 +52,21 @@
             <span class="sub">Aún no hay incidentes con distrito registrado.</span>
           }
         </div>
-        <div class="campo espacio"><label>Radio perimetral / geocerca dinámica</label>
-          <select formControlName="radio"><option>Geocerca estricta por límite distrital INEI</option><option>Radio fijo de 500 m</option><option>Radio fijo de 1 km</option></select></div>
+        <div class="campo espacio"><label for="campo-estadisticas-globales-4">Radio perimetral / geocerca dinámica</label>
+          <select id="campo-estadisticas-globales-4" formControlName="radio"><option>Geocerca estricta por límite distrital INEI</option><option>Radio fijo de 500 m</option><option>Radio fijo de 1 km</option></select></div>
       </div>
 
       <div class="tarjeta-ss">
-        <h3><span class="num">3</span> Segmentación Horaria</h3>
+        <h3 aria-level="2"><span class="num">3</span> Segmentación Horaria</h3>
         <div class="fila3">
-          <div class="campo"><label>Rango de análisis</label><select formControlName="rango"><option>Últimos 7 días</option><option>Últimos 30 días móviles</option><option>Últimos 90 días</option></select></div>
-          <div class="campo"><label>Granularidad temporal</label><select formControlName="granularidad"><option>Bloques horarios (cada 3 horas)</option><option>Por hora</option><option>Por día</option></select></div>
-          <div class="campo"><label>Franja horaria crítica</label><input formControlName="franja" /></div>
+          <div class="campo"><label for="campo-estadisticas-globales-5">Rango de análisis</label><select id="campo-estadisticas-globales-5" formControlName="rango"><option>Últimos 7 días</option><option>Últimos 30 días móviles</option><option>Últimos 90 días</option></select></div>
+          <div class="campo"><label for="campo-estadisticas-globales-6">Granularidad temporal</label><select id="campo-estadisticas-globales-6" formControlName="granularidad"><option>Bloques horarios (cada 3 horas)</option><option>Por hora</option><option>Por día</option></select></div>
+          <div class="campo"><label for="campo-estadisticas-globales-7">Franja horaria crítica</label><input id="campo-estadisticas-globales-7" formControlName="franja" /></div>
         </div>
       </div>
 
       <div class="tarjeta-ss">
-        <h3><span class="num">4</span> Variables y Fórmulas de Cálculo</h3>
+        <h3 aria-level="2"><span class="num">4</span> Variables y Fórmulas de Cálculo</h3>
         @for (v of variables; track v.clave) {
           <label class="variable"><input type="checkbox" [checked]="v.activa" (change)="v.activa = !v.activa" /><span><strong>{{ v.titulo }}</strong><small>Fórmula: {{ v.formula }}</small></span></label>
         }
@@ -75,7 +75,7 @@
 
     <div class="pila">
       <div class="tarjeta-ss">
-        <h3>Previsualización en Tiempo Real</h3>
+        <h3 aria-level="2">Previsualización en Tiempo Real</h3>
         <p class="sub">Vista interactiva del panel a generar</p>
         <div class="preview">
           <strong>{{ metricaForm.value.titulo || 'Título del informe' }}</strong>
@@ -88,7 +88,7 @@
         </div>
       </div>
       <div class="tarjeta-ss">
-        <h3>Estadísticas publicadas</h3>
+        <h3 aria-level="2">Estadísticas publicadas</h3>
         @for (e of publicadas; track e.id_estadistica) {
           <div class="pub"><div><strong>{{ e.titulo }}</strong><small>{{ e.codigo }} · {{ e.fecha_publicacion | date: 'dd/MM/yyyy' }}</small></div><button type="button" class="boton-enlace" (click)="descargar(e)">CSV</button></div>
         } @empty { <p class="vacio">Aún no hay estadísticas publicadas.</p> }

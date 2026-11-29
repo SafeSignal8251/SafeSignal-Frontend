@@ -1,4 +1,4 @@
-<section class="pagina estrecha">
+<section class="pagina estrecha" role="main" id="contenido-principal" tabindex="-1">
   <a routerLink="/dispositivos" class="volver"><mat-icon>chevron_left</mat-icon> Volver a Dispositivos</a>
 
   @if (vinculado) {
@@ -13,7 +13,7 @@
         <div><small>Estado de conexión</small><span class="badge badge-verde">{{ vinculado.estado }}</span></div>
         <div><small>Nivel de batería</small><strong>{{ vinculado.nivel_bateria }}%</strong></div>
       </div>
-      @if (mensajePrueba) { <div class="alerta-ok">{{ mensajePrueba }}</div> }
+      @if (mensajePrueba) { <div class="alerta-ok" role="status">{{ mensajePrueba }}</div> }
       <div class="acciones">
         <button mat-stroked-button class="btn-secundario" (click)="pruebaSenal()">Hacer prueba de pulsación</button>
         <a mat-raised-button routerLink="/dispositivos" class="btn-primario">Listo, continuar</a>
@@ -24,7 +24,7 @@
       <mat-icon class="grande mal">error</mat-icon>
       <h1>Error de Vinculación</h1>
       <p class="sub">No se pudo completar el enlace con el dispositivo {{ elegido?.nombre }}.</p>
-      <div class="alerta-error">{{ error }}</div>
+      <div class="alerta-error" role="alert">{{ error }}</div>
       <div class="causas">
         <strong>Causas probables y sugerencias</strong>
         <ul>
@@ -56,15 +56,15 @@
 
     @if (elegido) {
       <form [formGroup]="vinculoForm" (ngSubmit)="confirmar()" class="tarjeta-ss formulario">
-        <h3>Datos del dispositivo: {{ elegido.nombre }}</h3>
+        <h3 aria-level="2">Datos del dispositivo: {{ elegido.nombre }}</h3>
         <p class="sub">Ingresa el código S/N impreso en el dispositivo para enlazarlo.</p>
         <div class="campo">
-          <label>Nombre para identificarlo</label>
-          <input formControlName="nombre" />
+          <label for="campo-vincular-dispositivo-1">Nombre para identificarlo</label>
+          <input id="campo-vincular-dispositivo-1" formControlName="nombre" />
         </div>
         <div class="campo">
-          <label>Código del dispositivo (S/N)</label>
-          <input formControlName="codigo_dispositivo" placeholder="Ej. SW-001" />
+          <label for="campo-vincular-dispositivo-2">Código del dispositivo (S/N)</label>
+          <input id="campo-vincular-dispositivo-2" formControlName="codigo_dispositivo" placeholder="Ej. SW-001" />
           @if (vinculoForm.get('codigo_dispositivo')?.touched && vinculoForm.get('codigo_dispositivo')?.invalid) {
             <span class="error-texto">Ingresa el código S/N (mínimo 4 caracteres).</span>
           }

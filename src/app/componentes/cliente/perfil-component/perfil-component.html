@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Mi Perfil <span class="badge badge-azul">Verificado</span></h1>
@@ -6,7 +6,7 @@
     </div>
   </div>
 
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   @if (usuario) {
     <div class="contenedor">

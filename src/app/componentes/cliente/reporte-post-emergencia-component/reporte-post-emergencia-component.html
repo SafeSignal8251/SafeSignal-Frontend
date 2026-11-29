@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Reporte Post-Emergencia</h1>
@@ -6,12 +6,12 @@
     </div>
   </div>
 
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <form [formGroup]="form" (ngSubmit)="enviar()" class="tarjeta-ss">
     <div class="campo">
-      <label>Alerta sobre la que haces el reporte</label>
-      <select formControlName="id_alerta">
+      <label for="campo-reporte-post-emergencia-1">Alerta sobre la que haces el reporte</label>
+      <select id="campo-reporte-post-emergencia-1" formControlName="id_alerta">
         <option [ngValue]="null" disabled>Selecciona una alerta</option>
         @for (a of alertas; track a.id_alerta) {
           <option [ngValue]="a.id_alerta">{{ a.tipo_alerta }} · {{ a.fecha_hora | date: 'dd/MM/yyyy HH:mm' }} · {{ a.direccion || 'Ubicación GPS' }}</option>
@@ -23,16 +23,16 @@
 
     <div class="fila">
       <div class="campo">
-        <label>Estado del incidente</label>
-        <select formControlName="estado">
+        <label for="campo-reporte-post-emergencia-2">Estado del incidente</label>
+        <select id="campo-reporte-post-emergencia-2" formControlName="estado">
           <option value="" disabled>Selecciona</option>
           @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
         </select>
         @if (campoInvalido('estado')) { <span class="error-texto">Indica cómo terminó el incidente.</span> }
       </div>
       <div class="campo">
-        <label>Tipo de incidente</label>
-        <select formControlName="tipo">
+        <label for="campo-reporte-post-emergencia-3">Tipo de incidente</label>
+        <select id="campo-reporte-post-emergencia-3" formControlName="tipo">
           <option value="" disabled>Selecciona</option>
           @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
         </select>
@@ -42,8 +42,8 @@
 
     <div class="fila">
       <div class="campo">
-        <label>¿Intervinieron autoridades?</label>
-        <select formControlName="autoridades">
+        <label for="campo-reporte-post-emergencia-4">¿Intervinieron autoridades?</label>
+        <select id="campo-reporte-post-emergencia-4" formControlName="autoridades">
           <option value="" disabled>Selecciona</option>
           <option value="Sí">Sí</option>
           <option value="No">No</option>
@@ -51,8 +51,8 @@
         @if (campoInvalido('autoridades')) { <span class="error-texto">Indica si intervinieron autoridades.</span> }
       </div>
       <div class="campo">
-        <label>Gravedad (1 a 10)</label>
-        <select formControlName="gravedad">
+        <label for="campo-reporte-post-emergencia-5">Gravedad (1 a 10)</label>
+        <select id="campo-reporte-post-emergencia-5" formControlName="gravedad">
           @for (g of gravedades; track g) { <option [ngValue]="g">{{ g }}</option> }
         </select>
       </div>

@@ -154,7 +154,7 @@ h1, h2, h3, h4 {
   color: var(--ss-gris);
 }
 .kpi.rojo strong { color: var(--ss-rojo); }
-.kpi.verde strong { color: #1e9a5e; }
+.kpi.verde strong { color: #177a4b; }
 .kpi.naranja strong { color: #d97706; }
 .grid-2 {
   display: grid;
@@ -354,11 +354,47 @@ input[type='checkbox'].interruptor::after {
   transition: left 0.2s;
 }
 input[type='checkbox'].interruptor:checked {
-  background: #1e9a5e;
+  background: #177a4b;
 }
 input[type='checkbox'].interruptor:checked::after {
   left: 21px;
 }
+/* ===== Accesibilidad ===== */
+/* Enlace "Saltar al contenido": invisible hasta que recibe el foco con el teclado */
+.saltar {
+  position: absolute;
+  left: 8px;
+  top: -56px;
+  z-index: 2000;
+  background: var(--ss-azul-oscuro);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.saltar:focus {
+  top: 8px;
+}
+/* Contorno visible al navegar con el teclado */
+:focus-visible {
+  outline: 3px solid #2e75b6;
+  outline-offset: 2px;
+}
+/* La zona principal recibe el foco solo por programa (enlace "Saltar al contenido"): sin contorno */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+/* Quien pide menos movimiento en su sistema no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ===== Diseño responsivo: celulares ===== */
 img, canvas, svg, video {
   max-width: 100%;
