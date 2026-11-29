@@ -1,8 +1,8 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo"><h1>Centro de Comunicación</h1></div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="grid-2">
     <div class="tarjeta-ss">

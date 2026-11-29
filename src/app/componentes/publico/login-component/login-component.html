@@ -1,31 +1,31 @@
 <app-publico-header-component></app-publico-header-component>
 
-<main class="fondo">
+<main class="fondo" id="contenido-principal" tabindex="-1">
   <section class="tarjeta">
-    <h1>Iniciar sesión</h1>
-    <p class="subtitulo">Ingresa a la red de seguridad ciudadana más confiable de Lima.</p>
+    <h1>{{ i18n.t('comun.iniciarSesion') }}</h1>
+    <p class="subtitulo">{{ i18n.t('login.subtitulo') }}</p>
 
     <div class="tipos">
       <button type="button" [class.activo]="tipo === 'CLIENTE'" (click)="cambiarTipo('CLIENTE')">
-        <strong>Cliente</strong>
-        <small>Ciudadano</small>
+        <strong>{{ i18n.t('login.cliente') }}</strong>
+        <small>{{ i18n.t('login.ciudadano') }}</small>
       </button>
       <button type="button" [class.activo]="tipo === 'ADMIN'" (click)="cambiarTipo('ADMIN')">
-        <strong>Administrador</strong>
-        <small>Central de Monitoreo</small>
+        <strong>{{ i18n.t('login.administrador') }}</strong>
+        <small>{{ i18n.t('login.central') }}</small>
       </button>
     </div>
 
     @if (aviso) {
-      <div class="alerta-ok">{{ aviso }}</div>
+      <div class="alerta-ok" role="status">{{ aviso }}</div>
     }
     @if (error) {
-      <div class="alerta-error">{{ error }}</div>
+      <div class="alerta-error" role="alert">{{ error }}</div>
     }
 
     <form [formGroup]="loginForm" class="formulario" (ngSubmit)="onSubmit()">
       <mat-form-field appearance="outline">
-        <mat-label>Correo electrónico institucional o personal</mat-label>
+        <mat-label>{{ i18n.t('login.correo') }}</mat-label>
         <input matInput type="email" formControlName="correo" placeholder="usuario@ejemplo.com" />
         @if (loginForm.get('correo')?.hasError('required')) {
           <mat-error>El correo es obligatorio</mat-error>
@@ -35,7 +35,7 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>{{ tipo === 'ADMIN' ? 'Código de placa / Id operativo' : 'DNI' }}</mat-label>
+        <mat-label>{{ tipo === 'ADMIN' ? i18n.t('login.codigoPlaca') : i18n.t('login.dni') }}</mat-label>
         <input matInput formControlName="dni" [placeholder]="tipo === 'ADMIN' ? 'Ej. SER2026001' : 'Ej. 74581290'" [attr.maxlength]="tipo === 'ADMIN' ? 15 : 8" />
         @if (loginForm.get('dni')?.hasError('pattern')) {
           <mat-error>{{ tipo === 'ADMIN' ? 'Debe tener entre 8 y 15 letras o números' : 'El DNI debe tener 8 dígitos' }}</mat-error>
@@ -43,9 +43,9 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>Contraseña</mat-label>
+        <mat-label>{{ i18n.t('login.contrasena') }}</mat-label>
         <input matInput [type]="verPassword ? 'text' : 'password'" formControlName="contrasena" placeholder="********" />
-        <button mat-icon-button matSuffix type="button" (click)="verPassword = !verPassword" aria-label="Mostrar u ocultar contraseña">
+        <button mat-icon-button matSuffix type="button" (click)="verPassword = !verPassword" [attr.aria-label]="i18n.t('login.verPassword')">
           <mat-icon>{{ verPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
         </button>
         @if (loginForm.get('contrasena')?.hasError('required')) {
@@ -53,13 +53,13 @@
         }
       </mat-form-field>
 
-      <a routerLink="/recuperar-password" class="olvido">¿Olvidaste tu contraseña?</a>
+      <a routerLink="/recuperar-password" class="olvido">{{ i18n.t('login.olvido') }}</a>
 
       <button type="submit" mat-raised-button class="btn-primario enviar" [disabled]="cargando">
-        {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
+        {{ cargando ? i18n.t('login.ingresando') : i18n.t('comun.iniciarSesion') }}
       </button>
     </form>
 
-    <p class="pie">¿No tienes una cuenta? <a routerLink="/registro">Regístrate aquí</a></p>
+    <p class="pie">{{ i18n.t('login.sinCuenta') }} <a routerLink="/registro">{{ i18n.t('login.registrate') }}</a></p>
   </section>
 </main>

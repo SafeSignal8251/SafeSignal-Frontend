@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Editar perfil</h1>
@@ -6,21 +6,21 @@
     </div>
   </div>
 
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <form [formGroup]="perfilForm" (ngSubmit)="onSubmit()" class="tarjeta-ss">
     <p class="seccion">INFORMACIÓN PERSONAL</p>
     <div class="fila">
-      <div class="campo"><label>Nombres</label><input formControlName="nombres" />
+      <div class="campo"><label for="campo-editar-perfil-1">Nombres</label><input id="campo-editar-perfil-1" formControlName="nombres" />
         @if (perfilForm.get('nombres')?.touched && perfilForm.get('nombres')?.invalid) { <span class="error-texto">Obligatorio</span> }
       </div>
-      <div class="campo"><label>Apellidos</label><input formControlName="apellidos" />
+      <div class="campo"><label for="campo-editar-perfil-2">Apellidos</label><input id="campo-editar-perfil-2" formControlName="apellidos" />
         @if (perfilForm.get('apellidos')?.touched && perfilForm.get('apellidos')?.invalid) { <span class="error-texto">Obligatorio</span> }
       </div>
     </div>
     <div class="fila">
-      <div class="campo"><label>Correo (no editable)</label><input formControlName="correo" /></div>
-      <div class="campo"><label>Teléfono</label><input formControlName="telefono" placeholder="+51 987 654 321" />
+      <div class="campo"><label for="campo-editar-perfil-3">Correo (no editable)</label><input id="campo-editar-perfil-3" formControlName="correo" /></div>
+      <div class="campo"><label for="campo-editar-perfil-4">Teléfono</label><input id="campo-editar-perfil-4" formControlName="telefono" placeholder="+51 987 654 321" />
         @if (perfilForm.get('telefono')?.invalid) { <span class="error-texto">Teléfono no válido</span> }
       </div>
     </div>
@@ -28,21 +28,21 @@
     <p class="seccion">UBICACIÓN FRECUENTE</p>
     <div class="fila">
       <div class="campo">
-        <label>Distrito</label>
-        <select formControlName="distrito">
+        <label for="campo-editar-perfil-5">Distrito</label>
+        <select id="campo-editar-perfil-5" formControlName="distrito">
           <option value="">Selecciona</option>
           @for (d of distritos; track d) { <option [value]="d">{{ d }}</option> }
         </select>
       </div>
-      <div class="campo"><label>Dirección habitual</label><input formControlName="direccion" placeholder="Av. Principal 123" /></div>
+      <div class="campo"><label for="campo-editar-perfil-6">Dirección habitual</label><input id="campo-editar-perfil-6" formControlName="direccion" placeholder="Av. Principal 123" /></div>
     </div>
 
     <p class="seccion">DATOS DE EMERGENCIA</p>
     <div class="emergencia">
       <p>En caso de emergencia, esta información será enviada al cuadrante más cercano.</p>
       <div class="fila">
-        <div class="campo"><label>Nombre de contacto</label><input formControlName="contacto_nombre" placeholder="Nombre completo" /></div>
-        <div class="campo"><label>Teléfono de contacto</label><input formControlName="contacto_telefono" placeholder="993 456 789" />
+        <div class="campo"><label for="campo-editar-perfil-7">Nombre de contacto</label><input id="campo-editar-perfil-7" formControlName="contacto_nombre" placeholder="Nombre completo" /></div>
+        <div class="campo"><label for="campo-editar-perfil-8">Teléfono de contacto</label><input id="campo-editar-perfil-8" formControlName="contacto_telefono" placeholder="993 456 789" />
           @if (perfilForm.get('contacto_telefono')?.invalid) { <span class="error-texto">Teléfono no válido</span> }
         </div>
       </div>

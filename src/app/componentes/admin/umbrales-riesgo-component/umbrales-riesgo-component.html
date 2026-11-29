@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Umbrales de Riesgo</h1>
@@ -10,12 +10,12 @@
     </div>
   </div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="buscador">
     <input [(ngModel)]="busqueda" placeholder="Buscar ubicación..." />
-    <select [ngModel]="zona?.id_zona" (ngModelChange)="elegirPorId($event)">
+    <select [ngModel]="zona?.id_zona" (ngModelChange)="elegirPorId($event)" aria-label="Seleccionar">
       @for (z of filtradas; track z.id_zona) { <option [ngValue]="z.id_zona">{{ z.nombre }} — {{ z.nivel_riesgo }}</option> }
     </select>
   </div>
@@ -34,13 +34,13 @@
 
         <div class="caja">
           <div class="cab"><strong>Límite de Activación de Alerta Crítica</strong><span class="badge badge-rojo">≥ {{ altoMin }} incidentes / km²</span></div>
-          <input type="range" min="5" max="30" [(ngModel)]="altoMin" class="slider" />
+          <input type="range" min="5" max="30" [(ngModel)]="altoMin" class="slider" aria-label="Límite de activación de alerta crítica (incidentes por km²)" />
           <div class="cab"><small>5 incid. (Alta sensibilidad)</small><small>Actual: {{ altoMin }}</small><small>30 incid. (Tolerante)</small></div>
         </div>
 
         <div class="caja">
           <div class="cab"><strong>Límite superior del riesgo bajo</strong><span class="badge badge-verde">0 – {{ bajoMax }}</span></div>
-          <input type="range" min="1" max="12" [(ngModel)]="bajoMax" class="slider" />
+          <input type="range" min="1" max="12" [(ngModel)]="bajoMax" class="slider" aria-label="Límite superior del riesgo bajo (incidentes por km²)" />
         </div>
 
         <div class="dos">
@@ -62,7 +62,7 @@
       </div>
 
       <div class="tarjeta-ss">
-        <h3>Impacto en Red C5 <span class="badge badge-verde">En Vivo</span></h3>
+        <h3 aria-level="2">Impacto en Red C5 <span class="badge badge-verde">En Vivo</span></h3>
         <div class="impacto"><span>Cuadrantes Críticos</span><strong class="rojo">{{ criticas }} / {{ zonas.length }}</strong></div>
         <div class="barra"><div class="relleno rojo-f" [style.width.%]="zonas.length ? (criticas / zonas.length) * 100 : 0"></div></div>
         <div class="impacto"><span>Cuadrantes Estables</span><strong class="verde">{{ estables }} / {{ zonas.length }}</strong></div>

@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Estadísticas de Seguridad Ciudadana</h1>
@@ -8,30 +8,30 @@
   </div>
 
   @if (mensaje) {
-    <div class="alerta-ok">{{ mensaje }}</div>
+    <div class="alerta-ok" role="status">{{ mensaje }}</div>
   }
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
 
   <div class="filtros tarjeta-ss no-imprimir">
     <div class="campo">
-      <label>Distrito / Sector</label>
-      <select [(ngModel)]="distrito" (ngModelChange)="aplicar()">
+      <label for="campo-estadisticas-1">Distrito / Sector</label>
+      <select id="campo-estadisticas-1" [(ngModel)]="distrito" (ngModelChange)="aplicar()">
         <option value="">Todos los distritos</option>
         @for (d of distritos; track d) { <option [value]="d">{{ d }}</option> }
       </select>
     </div>
     <div class="campo">
-      <label>Tipología</label>
-      <select [(ngModel)]="tipologia" (ngModelChange)="aplicar()">
+      <label for="campo-estadisticas-2">Tipología</label>
+      <select id="campo-estadisticas-2" [(ngModel)]="tipologia" (ngModelChange)="aplicar()">
         <option value="">Todos los incidentes</option>
         @for (t of tipologias; track t) { <option [value]="t">{{ t }}</option> }
       </select>
     </div>
     <div class="campo">
-      <label>Fecha</label>
-      <select [(ngModel)]="dias" (ngModelChange)="aplicar()">
+      <label for="campo-estadisticas-3">Fecha</label>
+      <select id="campo-estadisticas-3" [(ngModel)]="dias" (ngModelChange)="aplicar()">
         <option value="7">Últimos 7 días</option>
         <option value="30">Últimos 30 días</option>
         <option value="90">Últimos 90 días</option>
@@ -51,7 +51,7 @@
 
   <div class="grid-2">
     <div class="tarjeta-ss">
-      <h3>Evolución de Incidencias en el Tiempo</h3>
+      <h3 aria-level="2">Evolución de Incidencias en el Tiempo</h3>
       <p class="sub">Comportamiento semanal continuo y detección de picos de criticidad</p>
       <svg viewBox="0 0 400 180" class="grafico" role="img" aria-label="Evolución semanal de incidencias">
         <line x1="20" y1="140" x2="390" y2="140" stroke="#d9e0e8" />
@@ -67,7 +67,7 @@
     </div>
 
     <div class="tarjeta-ss">
-      <h3>Nivel de Gravedad</h3>
+      <h3 aria-level="2">Nivel de Gravedad</h3>
       <p class="sub">Clasificación según impacto vecinal</p>
       <svg viewBox="0 0 160 160" class="dona" role="img" aria-label="Distribución por nivel de gravedad">
         <circle cx="80" cy="80" r="60" fill="none" stroke="#eef1f5" stroke-width="22" />
@@ -84,7 +84,7 @@
   </div>
 
   <div class="tarjeta-ss espacio">
-    <h3>Tipología Delictiva más Frecuente</h3>
+    <h3 aria-level="2">Tipología Delictiva más Frecuente</h3>
     <p class="sub">Desglose de modalidades con mayor recurrencia</p>
     @for (b of barras; track b.tipo) {
       <div class="barra-fila">

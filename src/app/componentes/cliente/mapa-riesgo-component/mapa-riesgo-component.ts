@@ -400,7 +400,7 @@ export class MapaRiesgoComponent implements OnInit, OnDestroy {
     ];
     this.marcadores = [
       ...this.marcadores,
-      { lat: alt.destino_latitud, lng: alt.destino_longitud, color: '#1e9a5e', etiqueta: 'Desvío: ' + alt.destino },
+      { lat: alt.destino_latitud, lng: alt.destino_longitud, color: '#177a4b', etiqueta: 'Desvío: ' + alt.destino },
     ];
     this.centro = [(alt.origen_latitud + alt.destino_latitud) / 2, (alt.origen_longitud + alt.destino_longitud) / 2];
     this.mensaje = 'Mostrando el desvío recomendado: ' + alt.nombre;

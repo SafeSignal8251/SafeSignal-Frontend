@@ -23,6 +23,7 @@ import { CirculoMapa, MapaComponent, MarcadorMapa } from '../../compartido/mapa-
 import { ConfirmarSosDialogComponent } from '../../compartido/confirmar-sos-dialog-component/confirmar-sos-dialog-component';
 import { CompartirUbicacionDialogComponent } from '../../compartido/compartir-ubicacion-dialog-component/compartir-ubicacion-dialog-component';
 import { ConfirmarDialogComponent } from '../../compartido/confirmar-dialog-component/confirmar-dialog-component';
+import { I18nService } from '../../../services/i18n-service';
 
 @Component({
   imports: [RouterLink, DatePipe, MatButton, MatIcon, MapaComponent],
@@ -31,6 +32,8 @@ import { ConfirmarDialogComponent } from '../../compartido/confirmar-dialog-comp
   templateUrl: './dashboard-cliente-component.html',
 })
 export class DashboardClienteComponent implements OnDestroy {
+  i18n: I18nService = inject(I18nService);
+
   auth: AuthService = inject(AuthService);
   usuarioService: UsuarioService = inject(UsuarioService);
   alertaService: AlertaService = inject(AlertaService);

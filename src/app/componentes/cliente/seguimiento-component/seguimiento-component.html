@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Seguimiento Activo</h1>
@@ -6,8 +6,8 @@
     </div>
   </div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   @if (cargando) {
     <p class="vacio">Cargando seguimiento...</p>
@@ -29,7 +29,7 @@
           </div>
         </div>
         @if (demorado) {
-          <div class="alerta-error">Te estás demorando más de lo previsto. Si ya llegaste, pulsa «Llegué con seguridad».</div>
+          <div class="alerta-error" role="alert">Te estás demorando más de lo previsto. Si ya llegaste, pulsa «Llegué con seguridad».</div>
         }
         <div class="acciones">
           <button mat-raised-button class="btn-primario" (click)="finalizar(true)">Llegué con seguridad</button>

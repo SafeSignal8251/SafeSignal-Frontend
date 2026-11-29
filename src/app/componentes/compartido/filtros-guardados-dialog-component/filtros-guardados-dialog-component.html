@@ -2,7 +2,7 @@
 <mat-dialog-content>
   <p class="sub">Aplica rápidamente una combinación de distrito, tipología y período que guardaste antes.</p>
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
   <input [(ngModel)]="buscar" placeholder="Buscar entre mis filtros..." class="buscar" />
   @for (f of filtrados; track f.id_filtro) {

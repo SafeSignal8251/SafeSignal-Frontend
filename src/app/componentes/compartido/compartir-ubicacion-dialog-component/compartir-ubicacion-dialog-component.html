@@ -26,8 +26,8 @@
   }
 
   <div class="campo">
-    <label>Duración del envío</label>
-    <select [(ngModel)]="minutos">
+    <label for="campo-compartir-ubicacion-dialog-1">Duración del envío</label>
+    <select id="campo-compartir-ubicacion-dialog-1" [(ngModel)]="minutos">
       @for (o of opciones; track o.valor) {
         <option [ngValue]="o.valor">{{ o.texto }}</option>
       }
@@ -35,8 +35,8 @@
   </div>
 
   <div class="campo">
-    <label>Geocerca de protección</label>
-    <select [(ngModel)]="geocerca">
+    <label for="campo-compartir-ubicacion-dialog-2">Geocerca de protección</label>
+    <select id="campo-compartir-ubicacion-dialog-2" [(ngModel)]="geocerca">
       @for (o of opcionesGeocerca; track o.valor) {
         <option [ngValue]="o.valor">{{ o.texto }}</option>
       }

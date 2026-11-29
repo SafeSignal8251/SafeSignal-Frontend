@@ -1,8 +1,8 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo"><div><h1>Moderación de Reportes Comunitarios</h1></div></div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="kpis">
     <div class="kpi"><small>En cola de moderación</small><strong class="rojo">{{ denunciados.length }}</strong><span>con denuncias acumuladas</span></div>
@@ -20,9 +20,9 @@
       <p class="sub">{{ vista === 'todos' ? 'Todos los reportes que hicieron los usuarios, con cualquier estado: pendientes, verificados y eliminados.' : 'Reportes que otros vecinos marcaron como falsa alarma y esperan tu decisión.' }}</p>
       <p class="etq">{{ vista === 'todos' ? 'TODOS LOS REPORTES' : 'CASOS EN REVISIÓN PENDIENTE' }} <span>{{ lista.length }} mostrados</span></p>
       @for (i of lista; track i.id_incidente) {
-        <article class="caso" [class.activo]="seleccionado?.id_incidente === i.id_incidente" (click)="seleccionar(i)">
+        <article class="caso" [class.activo]="seleccionado?.id_incidente === i.id_incidente" (click)="seleccionar(i)" tabindex="0" (keydown.enter)="seleccionar(i)">
           <div class="cab"><span class="badge badge-gris mono">#REP-{{ i.id_incidente }}</span><span class="badge" [class]="'badge ' + claseEstadoReporte(i.estado)">{{ textoEstadoReporte(i.estado) }}</span><small>{{ hace(i.fecha_hora) }}</small></div>
-          <h3>{{ i.tipo_incidente }}</h3>
+          <h3 aria-level="2">{{ i.tipo_incidente }}</h3>
           <p class="cita">«{{ i.descripcion }}»</p>
           <small class="gris">{{ i.direccion || i.distrito }}</small>
         </article>

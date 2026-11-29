@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Centro de Configuración</h1>
@@ -6,8 +6,8 @@
     </div>
   </div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="pila">
     <div class="tarjeta-ss">
@@ -15,8 +15,8 @@
       <p class="sub">Este mensaje se enviará instantáneamente por SMS y notificación push a tus contactos de confianza al pulsar SOS.</p>
       <div class="grid-sos">
         <div>
-          <label class="etq">REDACCIÓN DEL MENSAJE DE DIFUSIÓN</label>
-          <textarea [(ngModel)]="mensajeSos" [maxlength]="maxMensaje" rows="4" class="area"></textarea>
+          <label class="etq" for="campo-configuracion-1">REDACCIÓN DEL MENSAJE DE DIFUSIÓN</label>
+          <textarea id="campo-configuracion-1" [(ngModel)]="mensajeSos" [maxlength]="maxMensaje" rows="4" class="area"></textarea>
           <small class="cont">{{ mensajeSos.length }} / {{ maxMensaje }} caracteres</small><br />
           <button mat-raised-button class="btn-primario" (click)="guardarMensajeSos()">Guardar mensaje SOS</button>
         </div>
@@ -32,17 +32,17 @@
       <p class="sub">Supervisión autónoma y prevención activa frente a desvíos o retrasos.</p>
       <div class="dos">
         <div class="caja">
-          <h3>Configurar tiempo estimado de monitoreo</h3>
+          <h3 aria-level="2">Configurar tiempo estimado de monitoreo</h3>
           <p class="sub">Define la duración estimada de tus trayectos. El sistema detectará demoras inusuales si superas este tiempo.</p>
           <div class="tiempo">
-            <div class="campo"><label>HORAS</label><input type="number" min="0" max="24" [(ngModel)]="horas" /></div>
-            <div class="campo"><label>MINUTOS</label><input type="number" min="0" max="59" [(ngModel)]="minutos" /></div>
+            <div class="campo"><label for="campo-configuracion-2">HORAS</label><input id="campo-configuracion-2" type="number" min="0" max="24" [(ngModel)]="horas" /></div>
+            <div class="campo"><label for="campo-configuracion-3">MINUTOS</label><input id="campo-configuracion-3" type="number" min="0" max="59" [(ngModel)]="minutos" /></div>
           </div>
           <div class="acciones"><small class="azul">Tiempo configurado: {{ horas * 60 + minutos }} min</small>
             <button mat-raised-button class="btn-primario" (click)="guardarTiempo()">Guardar tiempo</button></div>
         </div>
         <div class="caja">
-          <h3>Seguimiento al salir de zona segura <span class="badge badge-verde">{{ seguimientoAutomatico ? 'ESTADO: ACTIVO' : 'INACTIVO' }}</span></h3>
+          <h3 aria-level="2">Seguimiento al salir de zona segura <span class="badge badge-verde">{{ seguimientoAutomatico ? 'ESTADO: ACTIVO' : 'INACTIVO' }}</span></h3>
           <p class="sub">El monitoreo asistido por GPS se iniciará de forma autónoma cada vez que salgas del radio de tus zonas seguras.</p>
           <label class="fila-switch">Activar seguimiento automático <input type="checkbox" class="interruptor" [(ngModel)]="seguimientoAutomatico" (change)="guardarPreferencias()" /></label>
           <p class="etq">LUGARES SEGUROS (Casa, Trabajo...)</p>
@@ -52,8 +52,8 @@
             <p class="sub">Aún no marcaste ningún lugar seguro. Estando en el lugar, ponle un nombre y pulsa «Marcar mi ubicación actual».</p>
           }
           <div class="tiempo">
-            <div class="campo"><label>NOMBRE</label><input [(ngModel)]="nombreLugar" placeholder="Casa" /></div>
-            <div class="campo"><label>RADIO</label><select [(ngModel)]="radioLugar"><option [ngValue]="100">100 m</option><option [ngValue]="200">200 m</option><option [ngValue]="500">500 m</option></select></div>
+            <div class="campo"><label for="campo-configuracion-4">NOMBRE</label><input id="campo-configuracion-4" [(ngModel)]="nombreLugar" placeholder="Casa" /></div>
+            <div class="campo"><label for="campo-configuracion-5">RADIO</label><select id="campo-configuracion-5" [(ngModel)]="radioLugar"><option [ngValue]="100">100 m</option><option [ngValue]="200">200 m</option><option [ngValue]="500">500 m</option></select></div>
           </div>
           <button type="button" mat-stroked-button class="btn-secundario" (click)="marcarLugarSeguro()">Marcar mi ubicación actual como lugar seguro</button>
         </div>
@@ -65,7 +65,7 @@
       <p class="sub">Gestión de periféricos conectados, telemetría y reglas de detección de anomalías.</p>
       <div class="dos">
         <div class="caja">
-          <h3>Sensores inteligentes de periféricos</h3>
+          <h3 aria-level="2">Sensores inteligentes de periféricos</h3>
           @for (d of dispositivos; track d.id_dispositivo) {
             <label class="fila-switch sensor">
               <span><strong>{{ d.nombre }}</strong><small>{{ d.tipo_dispositivo }} · S/N {{ d.codigo_dispositivo }}</small></span>
@@ -77,7 +77,7 @@
           <button mat-raised-button class="btn-primario ancho" (click)="guardarSensores()" [disabled]="dispositivos.length === 0">Guardar configuración de sensores</button>
         </div>
         <div class="caja">
-          <h3>Detección de tipos de anomalías con IA</h3>
+          <h3 aria-level="2">Detección de tipos de anomalías con IA</h3>
           <p class="sub">Selecciona qué patrones atípicos activarán advertencias automáticas al centro de comando.</p>
           @for (a of anomalias; track a.clave) {
             <label class="anomalia"><input type="checkbox" [(ngModel)]="a.activa" /><span><strong>{{ a.titulo }}</strong><small>{{ a.detalle }}</small></span></label>

@@ -1,6 +1,6 @@
 <app-publico-header-component></app-publico-header-component>
 
-<main class="fondo">
+<main class="fondo" id="contenido-principal" tabindex="-1">
   <section class="tarjeta">
     <h1>Crear cuenta</h1>
     <p class="subtitulo">Únete a la red de seguridad ciudadana más confiable de Lima.</p>
@@ -17,7 +17,7 @@
     </div>
 
     @if (error) {
-      <div class="alerta-error">{{ error }}</div>
+      <div class="alerta-error" role="alert">{{ error }}</div>
     }
 
     @if (tipo === 'ADMIN') {
@@ -149,7 +149,7 @@
 
       <mat-form-field appearance="outline">
         <mat-label>Distrito de residencia</mat-label>
-        <select matNativeControl formControlName="distrito">
+        <select matNativeControl formControlName="distrito" aria-label="Selecciona tu distrito (Lima)">
           <option value="" disabled>Selecciona tu distrito (Lima)</option>
           @for (d of distritos; track d) {
             <option [value]="d">{{ d }}</option>

@@ -100,7 +100,7 @@ export function colorRiesgo(nivel: string | null | undefined): string {
   const n = (nivel ?? '').toUpperCase();
   if (n === 'ALTO') { return '#c0392b'; }
   if (n === 'MEDIO') { return '#e6a817'; }
-  return '#1e9a5e';
+  return '#177a4b';
 }
 
 // Estado de un reporte comunitario: color propio para PENDIENTE, VERIFICADO y ELIMINADO

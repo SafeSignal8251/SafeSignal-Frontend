@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <small class="vivo">● SUPERVISIÓN EN TIEMPO REAL</small>
@@ -10,8 +10,8 @@
     </div>
   </div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="kpis">
     <div class="kpi"><small>Usuarios Activos</small><strong>{{ resumen.total_usuarios ?? '—' }}</strong><span>registrados en la plataforma</span></div>
@@ -27,11 +27,11 @@
       <button class="chip" [class.activo]="periodo === '7'" (click)="cambiarPeriodo('7')">7 días</button>
       <button class="chip" [class.activo]="periodo === '30'" (click)="cambiarPeriodo('30')">Este Mes</button>
     </div>
-    <select [(ngModel)]="distrito" (ngModelChange)="filtrar()">
+    <select [(ngModel)]="distrito" (ngModelChange)="filtrar()" aria-label="Todos los Distritos">
       <option value="">Todos los Distritos</option>
       @for (d of distritos; track d) { <option [value]="d">{{ d }}</option> }
     </select>
-    <select [(ngModel)]="severidad" (ngModelChange)="filtrar()">
+    <select [(ngModel)]="severidad" (ngModelChange)="filtrar()" aria-label="Todas las Severidades">
       <option value="">Todas las Severidades</option>
       <option value="ALTO">Alta</option>
       <option value="MEDIO">Media</option>
@@ -58,12 +58,12 @@
 
     <div class="pila">
       <div class="tarjeta-ss">
-        <h3>Cuadrantes y Geofencing <span class="badge badge-azul">GPS Activo</span></h3>
+        <h3 aria-level="2">Cuadrantes y Geofencing <span class="badge badge-azul">GPS Activo</span></h3>
         <p class="sub">Monitoreo territorial PNP &amp; Serenazgo</p>
         <app-mapa-component [circulos]="circulos" [marcadores]="marcadores" [zoom]="11" altura="240px"></app-mapa-component>
         <p class="etq">ESTADO POR ZONAS</p>
         @for (z of zonasPorNivel; track z.id_zona) {
-          <div class="zona"><span><i class="p" [style.background]="z.nivel_riesgo === 'ALTO' ? '#c0392b' : z.nivel_riesgo === 'MEDIO' ? '#e6a817' : '#1e9a5e'"></i> {{ z.nombre }}</span><strong [class.rojo]="z.nivel_riesgo === 'ALTO'">{{ z.nivel_riesgo }}</strong></div>
+          <div class="zona"><span><i class="p" [style.background]="z.nivel_riesgo === 'ALTO' ? '#c0392b' : z.nivel_riesgo === 'MEDIO' ? '#e6a817' : '#177a4b'"></i> {{ z.nombre }}</span><strong [class.rojo]="z.nivel_riesgo === 'ALTO'">{{ z.nivel_riesgo }}</strong></div>
         } @empty {
           <p class="vacio">Sin zonas registradas.</p>
         }

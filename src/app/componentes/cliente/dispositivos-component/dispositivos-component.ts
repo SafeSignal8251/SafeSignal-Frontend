@@ -59,7 +59,7 @@ export class DispositivosComponent {
 
   colorBateria(d: DispositivoIoT): string {
     const n = d.nivel_bateria ?? 0;
-    return n < 20 ? '#e11d48' : n < 50 ? '#e6a817' : '#1e9a5e';
+    return n < 20 ? '#e11d48' : n < 50 ? '#e6a817' : '#177a4b';
   }
 
   icono(d: DispositivoIoT): string {

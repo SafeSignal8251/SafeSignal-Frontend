@@ -42,6 +42,16 @@ export class App {
   esMovil = toSignal(inject(BreakpointObserver).observe('(max-width: 900px)').pipe(map((r) => r.matches)), { initialValue: false });
   menuAbierto = signal(false);
 
+  // Accesibilidad: el enlace "Saltar al contenido" lleva el foco a la zona principal de la pantalla actual
+  irAlContenido(evento: Event) {
+    evento.preventDefault();
+    const destino = document.getElementById('contenido-principal');
+    if (destino) {
+      destino.focus();
+      destino.scrollIntoView();
+    }
+  }
+
   constructor() {
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
       this.seguimientoAuto.actualizar(); // HU-23: seguimiento automático al salir de una zona segura

@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Gestión de Usuarios</h1>
@@ -6,8 +6,8 @@
     </div>
   </div>
 
-  @if (mensaje) { <div class="alerta-ok">{{ mensaje }}</div> }
-  @if (error) { <div class="alerta-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alerta-ok" role="status">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta-error" role="alert">{{ error }}</div> }
 
   <div class="kpis">
     <div class="kpi"><small>Total Registrados</small><strong>{{ total }}</strong></div>
@@ -18,16 +18,16 @@
 
   <div class="filtros tarjeta-ss">
     <input [(ngModel)]="texto" (ngModelChange)="filtrar()" placeholder="Filtrar por nombre, DNI o correo..." class="buscar" />
-    <select [(ngModel)]="distrito" (ngModelChange)="filtrar()">
+    <select [(ngModel)]="distrito" (ngModelChange)="filtrar()" aria-label="Todos los Distritos">
       <option value="">Todos los Distritos</option>
       @for (d of distritos; track d) { <option [value]="d">{{ d }}</option> }
     </select>
-    <select [(ngModel)]="estado" (ngModelChange)="filtrar()">
+    <select [(ngModel)]="estado" (ngModelChange)="filtrar()" aria-label="Todos los Estados">
       <option value="">Todos los Estados</option>
       <option value="ACTIVA">Activa</option>
       <option value="SUSPENDIDA">Suspendida</option>
     </select>
-    <select [(ngModel)]="reputacion" (ngModelChange)="filtrar()">
+    <select [(ngModel)]="reputacion" (ngModelChange)="filtrar()" aria-label="Toda reputación">
       <option value="">Toda reputación</option>
       <option value="Alta">Reputación alta</option>
       <option value="Media">Reputación media</option>
@@ -57,14 +57,14 @@
           <td mat-cell *matCellDef="let u"><span class="badge" [class]="'badge ' + (u.estado === 'ACTIVA' ? 'badge-verde' : 'badge-rojo')">{{ u.estado === 'ACTIVA' ? 'Activo' : 'Suspendido' }}</span> @if (u.rol === 'ADMIN') { <span class="badge badge-azul">Admin</span> } @else { <span class="badge" [class]="'badge ' + claseReputacion(reputacionDe(u))">{{ reputacionDe(u) === 'Sin historial' ? 'Sin historial' : 'Reputación ' + reputacionDe(u) }}</span> }</td>
         </ng-container>
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="fila" [class.seleccionada]="seleccionado?.id_usuario === row.id_usuario" (click)="seleccionar(row)"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="fila" [class.seleccionada]="seleccionado?.id_usuario === row.id_usuario" (click)="seleccionar(row)" tabindex="0" (keydown.enter)="seleccionar(row)"></tr>
       </table>
       @if (dataSource.filteredData.length === 0) { <p class="vacio">No se encontraron usuarios.</p> }
       <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Página de usuarios"></mat-paginator>
     </div>
 
     <div class="tarjeta-ss">
-      <h3>Auditoría de Cuenta</h3>
+      <h3 aria-level="2">Auditoría de Cuenta</h3>
       @if (seleccionado) {
         <p class="sub">Expediente del usuario</p>
         <div class="expediente">

@@ -1,6 +1,8 @@
+<a class="saltar" href="#contenido-principal" (click)="irAlContenido($event)">Saltar al contenido</a>
 <mat-drawer-container class="contenedor">
   @if (auth.sesion$ | async; as sesion) {
     <mat-drawer
+      id="menu-lateral"
       [mode]="esMovil() ? 'over' : 'side'"
       [opened]="!esMovil() || menuAbierto()"
       (closedStart)="menuAbierto.set(false)"
@@ -17,7 +19,7 @@
   <mat-drawer-content class="contenido">
     @if (esMovil() && (auth.sesion$ | async)) {
       <header class="barra-movil">
-        <button mat-icon-button type="button" aria-label="Abrir el menú" (click)="menuAbierto.set(!menuAbierto())">
+        <button mat-icon-button type="button" aria-label="Abrir el menú" aria-controls="menu-lateral" [attr.aria-expanded]="menuAbierto()" (click)="menuAbierto.set(!menuAbierto())">
           <mat-icon>menu</mat-icon>
         </button>
         <span class="marca-movil">SAFESIGNAL</span>

@@ -1,4 +1,4 @@
-<section class="pagina">
+<section class="pagina" role="main" id="contenido-principal" tabindex="-1">
   <div class="pagina-titulo">
     <div>
       <h1>Mapa de Riesgo y Rutas Seguras</h1>
@@ -7,10 +7,10 @@
   </div>
 
   @if (mensaje) {
-    <div class="alerta-ok">{{ mensaje }}</div>
+    <div class="alerta-ok" role="status">{{ mensaje }}</div>
   }
   @if (error) {
-    <div class="alerta-error">{{ error }}</div>
+    <div class="alerta-error" role="alert">{{ error }}</div>
   }
 
   @if (rutaActiva && riesgoDe(rutaActiva.id_ruta) && riesgoDe(rutaActiva.id_ruta) !== 'BAJO') {
@@ -81,7 +81,7 @@
       }
 
       <div class="tarjeta-ss">
-        <h3>Rutas Frecuentes Guardadas</h3>
+        <h3 aria-level="2">Rutas Frecuentes Guardadas</h3>
         @for (r of rutas; track r.id_ruta) {
           <div class="ruta">
             <div>
@@ -102,12 +102,12 @@
 
     <div class="pila">
       <div class="tarjeta-ss">
-        <h3><mat-icon class="chico">map</mat-icon> Calcular Ruta Segura</h3>
+        <h3 aria-level="2"><mat-icon class="chico">map</mat-icon> Calcular Ruta Segura</h3>
         <form [formGroup]="rutaForm" (ngSubmit)="buscarRutas()">
           <div class="campo">
-            <label>Punto de origen</label>
+            <label for="campo-mapa-riesgo-1">Punto de origen</label>
             <div class="con-boton">
-              <input formControlName="origen" placeholder="Ej. Av. Larco 740, Miraflores" autocomplete="off" (input)="escribirOrigen()" (blur)="buscadorOrigen.cerrar()" />
+              <input id="campo-mapa-riesgo-1" formControlName="origen" placeholder="Ej. Av. Larco 740, Miraflores" autocomplete="off" (input)="escribirOrigen()" (blur)="buscadorOrigen.cerrar()" />
               <button type="button" class="chip" (click)="usarMiUbicacion()">Actual</button>
             </div>
             @if (buscadorOrigen.buscando) { <span class="buscando-dir">Buscando direcciones...</span> }
@@ -123,8 +123,8 @@
             }
           </div>
           <div class="campo">
-            <label>Destino (escribe una dirección o haz clic en el mapa)</label>
-            <input formControlName="destino" placeholder="Ej. Av. Javier Prado Este 2400, San Borja" autocomplete="off" (input)="escribirDestino()" (blur)="buscadorDestino.cerrar()" />
+            <label for="campo-mapa-riesgo-2">Destino (escribe una dirección o haz clic en el mapa)</label>
+            <input id="campo-mapa-riesgo-2" formControlName="destino" placeholder="Ej. Av. Javier Prado Este 2400, San Borja" autocomplete="off" (input)="escribirDestino()" (blur)="buscadorDestino.cerrar()" />
             @if (buscadorDestino.buscando) { <span class="buscando-dir">Buscando direcciones...</span> }
             @if (buscadorDestino.sugerencias.length) {
               <ul class="sugerencias">
@@ -144,7 +144,7 @@
       </div>
 
       <div class="tarjeta-ss">
-        <h3>Incidentes en tu Radio</h3>
+        <h3 aria-level="2">Incidentes en tu Radio</h3>
         @for (i of cercanos; track i.id_incidente) {
           <div class="incidente">
             <i class="p" [class.rojo]="i.nivel_riesgo === 'ALTO'" [class.amarillo]="i.nivel_riesgo === 'MEDIO'" [class.verde]="i.nivel_riesgo === 'BAJO'"></i>

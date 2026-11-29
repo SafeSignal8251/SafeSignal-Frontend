@@ -5,14 +5,18 @@ import { MatIcon } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '../../../services/auth-service';
 import { CerrarSesionDialogComponent } from '../cerrar-sesion-dialog-component/cerrar-sesion-dialog-component';
+import { I18nService } from '../../../services/i18n-service';
+import { SelectorIdiomaComponent } from '../selector-idioma-component/selector-idioma-component';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, MatButton, MatIcon],
+  imports: [SelectorIdiomaComponent, RouterLink, RouterLinkActive, MatButton, MatIcon],
   selector: 'app-nav-cliente-component',
   styleUrl: './nav-cliente-component.css',
   templateUrl: './nav-cliente-component.html',
 })
 export class NavClienteComponent {
+  i18n: I18nService = inject(I18nService);
+
   auth: AuthService = inject(AuthService);
   router: Router = inject(Router);
   dialog: MatDialog = inject(MatDialog);
@@ -21,12 +25,12 @@ export class NavClienteComponent {
   inicial: string = this.nombre.charAt(0).toUpperCase();
 
   items = [
-    { ruta: '/dashboard', texto: 'Dashboard', icono: 'dashboard' },
-    { ruta: '/mapa-riesgo', texto: 'Mapa de Riesgo', icono: 'map' },
-    { ruta: '/historial', texto: 'Historial', icono: 'history' },
-    { ruta: '/reportes', texto: 'Reportes', icono: 'description' },
-    { ruta: '/estadisticas', texto: 'Estadísticas', icono: 'bar_chart' },
-    { ruta: '/configuracion', texto: 'Configuración', icono: 'settings' },
+    { ruta: '/dashboard', texto: 'Dashboard', clave: 'nav.dashboard', icono: 'dashboard' },
+    { ruta: '/mapa-riesgo', texto: 'Mapa de Riesgo', clave: 'nav.mapa', icono: 'map' },
+    { ruta: '/historial', texto: 'Historial', clave: 'nav.historial', icono: 'history' },
+    { ruta: '/reportes', texto: 'Reportes', clave: 'nav.reportes', icono: 'description' },
+    { ruta: '/estadisticas', texto: 'Estadísticas', clave: 'nav.estadisticas', icono: 'bar_chart' },
+    { ruta: '/configuracion', texto: 'Configuración', clave: 'nav.configuracion', icono: 'settings' },
   ];
 
   // Lleva al dashboard y abre el diálogo de confirmación del SOS
